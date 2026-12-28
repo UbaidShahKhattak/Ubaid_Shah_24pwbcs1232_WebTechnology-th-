@@ -1,0 +1,14 @@
+# Dependencies and generated logs
+node_modules/
+*.log
+npm-debug.log*
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Build and coverage output
+build/
+dist/
+coverage/
