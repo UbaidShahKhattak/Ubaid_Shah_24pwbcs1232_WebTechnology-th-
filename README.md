@@ -28,7 +28,11 @@ npm start
 npm run dev
 ```
 
-The second runs with Nodemon for development. Database configuration and endpoint behavior should be verified with synthetic data before deployment.
+The second runs with Nodemon for development. The API uses the existing MongoDB Book schema (title, author, genre, price, publishedDate, inStock, and timestamps).
+
+`GET /api/books` and `GET /api/books/:id` are read-only. POST, PUT and DELETE are disabled unless a separate strong `BOOKSTORE_ADMIN_TOKEN` is configured on the server; authorized administrators send it in an `Authorization: Bearer …` header from a trusted server-side client. Never embed it in browser code or share it in logs. Use only synthetic book data for a public demonstration.
+
+Run database-free validation and mocked route tests with `node --test bookstore.test.js`. Full integration with a fresh database still needs verification. Before exposing a live service, configure hosting rate limits, rotate any exposed DB credentials, and ensure no populated environment files are tracked. The separate Event Horizon frontend does not use this API.
 
 ## 2. Event Horizon — Event Management
 

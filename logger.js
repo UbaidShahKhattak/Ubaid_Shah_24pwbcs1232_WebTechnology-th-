@@ -1,10 +1,6 @@
-// middleware/logger.js
-// Logs every incoming request with method, endpoint, and date/time
-
-const logger = (req, res, next) => {
-  const now = new Date().toLocaleString('en-PK', { timeZone: 'Asia/Karachi' });
-  console.log(`[${now}]  ${req.method}  ${req.originalUrl}`);
+'use strict';
+// Do not log query values, headers, payloads, or credentials.
+module.exports = (req, res, next) => {
+  console.log(new Date().toISOString() + ' ' + req.method + ' request');
   next();
 };
-
-module.exports = logger;
