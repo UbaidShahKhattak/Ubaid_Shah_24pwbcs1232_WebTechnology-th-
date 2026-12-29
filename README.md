@@ -21,7 +21,7 @@ Install Node.js and npm. From the repository root:
 npm ci
 ```
 
-Before starting the backend, configure your own local test database and environment settings according to the application's original requirements. Do not reuse or publish real credentials. The package defines these commands:
+Before starting the backend, configure a local test database using the variables in `.env.example`. Copy the example to your own local `.env`, set `MONGO_URI` to your database connection URI, and optionally set `PORT`. Use a fresh least-privileged development database user. Never commit a populated environment file. If a connection URI has been exposed, revoke or rotate its credentials with the database provider before use and replace the old URI only in local or hosting-provider secret settings. The package defines these commands:
 
 ```bash
 npm start
